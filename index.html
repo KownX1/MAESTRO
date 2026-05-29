@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maestro Barbershop — Anaheim, CA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,500;0,700;1,300;1,700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --red: #C0392B;
+  --red-dark: #922B21;
+  --navy: #1B2A4A;
+  --navy-dark: #0F1C33;
+  --white: #F5F0E8;
+  --off: #EDE8DE;
+  --mid: #B0A898;
+  --stripe-w: 28px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--navy);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── BARBER POLE STRIPE UTILITY ── */
+.pole-stripes {
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--red) 0, var(--red) var(--stripe-w),
+    var(--white) var(--stripe-w), var(--white) calc(var(--stripe-w)*2),
+    var(--navy) calc(var(--stripe-w)*2), var(--navy) calc(var(--stripe-w)*3)
+  );
+  background-size: 100px 100px;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: var(--navy-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3rem;
+  height: 64px;
+  border-bottom: 3px solid var(--red);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.9rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: rgba(245,240,232,0.55);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--red); }
+.nav-walkin {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--navy-dark);
+  background: var(--red);
+  padding: 0.55rem 1.5rem;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.nav-walkin:hover { background: #E74C3C; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--navy-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* animated diagonal stripes bg */
+.hero-bg {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    rgba(192,57,43,0.07) 0, rgba(192,57,43,0.07) 2px,
+    transparent 2px, transparent 60px
+  );
+  animation: stripeMove 12s linear infinite;
+}
+@keyframes stripeMove {
+  from { background-position: 0 0; }
+  to   { background-position: 150px 150px; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 4rem 4rem 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: flex-end;
+  gap: 3rem;
+}
+
+.hero-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hero-tag::before {
+  content: '';
+  display: block;
+  width: 30px; height: 2px;
+  background: var(--red);
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(6rem, 14vw, 13rem);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  color: var(--white);
+}
+.hero h1 .outline {
+  -webkit-text-stroke: 2px var(--white);
+  color: transparent;
+}
+.hero h1 .red { color: var(--red); }
+
+.hero-right-block {
+  padding-bottom: 0.5rem;
+  text-align: right;
+}
+.hero-rating-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5.5rem;
+  line-height: 1;
+  color: var(--red);
+}
+.hero-rating-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.4);
+  margin-top: 0.25rem;
+}
+.hero-stars {
+  font-size: 1.1rem;
+  color: var(--red);
+  letter-spacing: 0.1em;
+  margin-top: 0.3rem;
+}
+
+/* bottom ticker bar */
+.hero-ticker {
+  position: relative; z-index: 2;
+  margin-top: 3rem;
+  background: var(--red);
+  padding: 1rem 4rem;
+  display: flex;
+  gap: 4rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-item {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.ticker-dot { color: rgba(245,240,232,0.4); margin: 0 1rem; }
+
+/* ── ABOUT STRIP ── */
+.about-strip {
+  background: var(--white);
+  padding: 5rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-left {}
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 1.25rem;
+}
+.section-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  letter-spacing: 0.03em;
+  line-height: 0.95;
+  color: var(--navy);
+  margin-bottom: 1.75rem;
+}
+.rule { width: 48px; height: 3px; background: var(--red); margin-bottom: 2rem; }
+.body-text {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #4A5568;
+  margin-bottom: 1.25rem;
+}
+
+/* info pills */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.info-pill {
+  background: var(--navy);
+  color: var(--white);
+  padding: 1rem 1.25rem;
+  border-radius: 2px;
+}
+.info-pill-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.45);
+  margin-bottom: 0.3rem;
+}
+.info-pill-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.about-right {
+  position: relative;
+}
+.pole-visual {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--navy);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.pole-visual-stripe {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 18px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--red) 0, var(--red) 30px,
+    var(--white) 30px, var(--white) 60px,
+    var(--navy-dark) 60px, var(--navy-dark) 90px
+  );
+}
+.pole-visual-stripe.right { left: auto; right: 0; }
+.pole-quote {
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.pole-quote-mark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 8rem;
+  line-height: 0.6;
+  color: var(--red);
+  opacity: 0.3;
+  display: block;
+}
+.pole-quote-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+.pole-quote-attr {
+  margin-top: 1.25rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+/* ── BARBERS ── */
+.barbers {
+  background: var(--navy);
+  padding: 5rem 4rem;
+}
+.barbers .section-heading { color: var(--white); }
+.barbers .section-label { color: var(--red); }
+.barbers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.barber-card {
+  background: rgba(245,240,232,0.05);
+  border: 1px solid rgba(245,240,232,0.08);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: border-color 0.2s, background 0.2s;
+}
+.barber-card:hover {
+  border-color: var(--red);
+  background: rgba(192,57,43,0.06);
+}
+.barber-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  color: rgba(192,57,43,0.15);
+  position: absolute;
+  top: 1rem; right: 1.5rem;
+  line-height: 1;
+}
+.barber-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.25rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.barber-spec {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 1.25rem;
+}
+.barber-desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(245,240,232,0.45);
+}
+
+/* ── SERVICES ── */
+.services {
+  background: var(--off);
+  padding: 5rem 4rem;
+}
+.services-list {
+  margin-top: 3rem;
+  border-top: 2px solid var(--navy);
+}
+.service-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid rgba(27,42,74,0.12);
+  gap: 2rem;
+  transition: padding-left 0.2s;
+  cursor: default;
+}
+.service-row:hover { padding-left: 1rem; }
+.service-row:hover .service-arrow { color: var(--red); transform: translateX(4px); }
+.service-left { display: flex; align-items: center; gap: 2rem; }
+.service-num-sm {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  width: 24px;
+  flex-shrink: 0;
+}
+.service-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.75rem;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+.service-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mid);
+  background: rgba(27,42,74,0.06);
+  padding: 0.2rem 0.7rem;
+  border-radius: 2px;
+}
+.service-arrow {
+  font-size: 1.2rem;
+  color: rgba(27,42,74,0.2);
+  transition: color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+
+/* ── REVIEWS ── */
+.reviews {
+  background: var(--navy-dark);
+  padding: 5rem 4rem;
+}
+.reviews .section-heading { color: var(--white); }
+.reviews-marquee-wrap {
+  margin-top: 3rem;
+  overflow: hidden;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.review-card {
+  background: rgba(245,240,232,0.04);
+  border: 1px solid rgba(245,240,232,0.07);
+  border-top: 3px solid var(--red);
+  padding: 2rem;
+  border-radius: 2px;
+}
+.r-stars { color: var(--red); letter-spacing: 0.08em; margin-bottom: 1.25rem; font-size: 0.9rem; }
+.r-text {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(245,240,232,0.65);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+.r-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.r-sub {
+  font-size: 0.75rem;
+  color: rgba(245,240,232,0.3);
+  margin-top: 0.15rem;
+}
+
+/* ── LOCATION CTA ── */
+.location-cta {
+  background: var(--red);
+  padding: 5rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: center;
+}
+.lc-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+}
+.lc-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+}
+.lc-item-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.55);
+  margin-bottom: 0.25rem;
+}
+.lc-item-val {
+  font-size: 1rem;
+  color: var(--white);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.lc-item-val a { color: var(--white); text-decoration: none; }
+.lc-btn {
+  background: var(--navy-dark);
+  color: var(--white);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  padding: 1.25rem 3rem;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.2s;
+  white-space: nowrap;
+  display: inline-block;
+}
+.lc-btn:hover { background: var(--navy); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy-dark);
+  border-top: 3px solid var(--red);
+  padding: 2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.foot-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--white);
+}
+.foot-logo span { color: var(--red); }
+.foot-links { display: flex; gap: 1.5rem; }
+.foot-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.35);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.foot-links a:hover { color: var(--red); }
+.foot-copy {
+  font-size: 0.75rem;
+  color: rgba(245,240,232,0.2);
+  letter-spacing: 0.05em;
+}
+
+/* ── LGBTQ BADGE ── */
+.inclusive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(245,240,232,0.15);
+  border-radius: 20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.4);
+}
+.rainbow { font-size: 1rem; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-tag  { animation: fadeUp 0.6s ease 0.1s both; }
+.hero h1   { animation: fadeUp 0.6s ease 0.25s both; }
+.hero-right-block { animation: fadeUp 0.6s ease 0.4s both; }
+.hero-ticker { animation: fadeUp 0.4s ease 0.55s both; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .hero-content { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 5rem; }
+  .about-strip, .location-cta { grid-template-columns: 1fr; }
+  .about-strip, .services, .barbers, .reviews, .location-cta, footer { padding: 3rem 1.5rem; }
+  .barbers-grid, .reviews-grid { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MAESTRO<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#barbers">Barbers</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a href="tel:6573471000" class="nav-walkin">Walk-Ins Welcome</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag">Anaheim, CA · Since Day One</div>
+      <h1>
+        <span class="outline">MAES</span><span class="red">—</span><br>
+        <span>TRO</span>
+      </h1>
+    </div>
+    <div class="hero-right-block">
+      <div class="hero-rating-big">4.1</div>
+      <div class="hero-stars">★★★★☆</div>
+      <div class="hero-rating-label">214 Google Reviews</div>
+      <div class="inclusive-badge">
+        <span class="rainbow">🏳️‍🌈</span>
+        LGBTQ+ Friendly Space
+      </div>
+    </div>
+  </div>
+  <div class="hero-ticker">
+    <span class="ticker-item">Open 7 Days a Week</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">11 AM – 9 PM</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">Walk-Ins Always Welcome</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">Little Arabia Shopping Center</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">512 S Brookhurst St · Anaheim</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">Call (657) 347-1000</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">Fades · Cuts · Shaves</span>
+    <span class="ticker-dot">◆</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-strip" id="about">
+  <div class="about-left">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-heading">Your Weekend<br>Starts Here</h2>
+    <div class="rule"></div>
+    <p class="body-text">Maestro Barbershop is Anaheim's go-to spot for sharp cuts, clean shaves, and whatever barbering needs you bring through the door. Family-friendly, community-rooted, and staffed with barbers who genuinely take pride in their craft.</p>
+    <p class="body-text">From clients who drive 36 minutes — or over an hour — just to sit in our chair. We're not the closest option. We're the best one.</p>
+    <div class="info-grid">
+      <div class="info-pill">
+        <div class="info-pill-label">Address</div>
+        <div class="info-pill-val">512 S Brookhurst St #1<br>Anaheim, CA 92804</div>
+      </div>
+      <div class="info-pill">
+        <div class="info-pill-label">Hours</div>
+        <div class="info-pill-val">Mon – Sun<br>11 AM – 9 PM</div>
+      </div>
+      <div class="info-pill">
+        <div class="info-pill-label">Phone</div>
+        <div class="info-pill-val"><a href="tel:6573471000" style="color: var(--white); text-decoration: none;">(657) 347-1000</a></div>
+      </div>
+      <div class="info-pill">
+        <div class="info-pill-label">Walk-Ins</div>
+        <div class="info-pill-val">Always Welcome — No Appointment Needed</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="pole-visual">
+      <div class="pole-visual-stripe"></div>
+      <div class="pole-visual-stripe right"></div>
+      <div class="pole-quote">
+        <span class="pole-quote-mark">"</span>
+        <p class="pole-quote-text">Great atmosphere, family friendly business and very knowledgeable staff.</p>
+        <div class="pole-quote-attr">— Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BARBERS -->
+<section class="barbers" id="barbers">
+  <div class="section-label">The Team</div>
+  <h2 class="section-heading" style="color: var(--white);">Meet the<br>Barbers</h2>
+  <div class="rule"></div>
+  <div class="barbers-grid">
+    <div class="barber-card">
+      <span class="barber-num">01</span>
+      <div class="barber-name">Saad</div>
+      <div class="barber-spec">Master Barber</div>
+      <div class="barber-desc">Clients drive over an hour just to be in Saad's chair. Known for his precision, his artistry, and his ability to nail any style — first try. Widely called the best barber in California by those who've had the pleasure.</div>
+    </div>
+    <div class="barber-card">
+      <span class="barber-num">02</span>
+      <div class="barber-name">Khalid</div>
+      <div class="barber-spec">Fade & Beard Specialist</div>
+      <div class="barber-desc">Walk in looking like a bum, walk out a new man. Khalid's fades are clean, his beard trims are sharp, and his energy in the shop is always on point.</div>
+    </div>
+    <div class="barber-card">
+      <span class="barber-num">03</span>
+      <div class="barber-name">The Crew</div>
+      <div class="barber-spec">The Full Team</div>
+      <div class="barber-desc">Great staff means great cuts — every barber at Maestro brings trustworthy service, fair prices, and the kind of skill that earns repeat clients. Walk in and see for yourself.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-heading">Services</h2>
+  <div class="rule"></div>
+  <div class="services-list">
+    <div class="service-row">
+      <div class="service-left">
+        <span class="service-num-sm">01</span>
+        <span class="service-name">Haircut &amp; Style</span>
+        <span class="service-tag">Signature</span>
+      </div>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-row">
+      <div class="service-left">
+        <span class="service-num-sm">02</span>
+        <span class="service-name">Fade</span>
+        <span class="service-tag">Most Requested</span>
+      </div>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-row">
+      <div class="service-left">
+        <span class="service-num-sm">03</span>
+        <span class="service-name">Beard Trim</span>
+        <span class="service-tag">Sharp Lines</span>
+      </div>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-row">
+      <div class="service-left">
+        <span class="service-num-sm">04</span>
+        <span class="service-name">Shave</span>
+        <span class="service-tag">Classic</span>
+      </div>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-row">
+      <div class="service-left">
+        <span class="service-num-sm">05</span>
+        <span class="service-name">Kids' Cuts</span>
+        <span class="service-tag">Family Friendly</span>
+      </div>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-row">
+      <div class="service-left">
+        <span class="service-num-sm">06</span>
+        <span class="service-name">All Barbering Needs</span>
+        <span class="service-tag">Ask Us</span>
+      </div>
+      <span class="service-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-label">What They Say</div>
+  <h2 class="section-heading" style="color: var(--white);">4.1 Stars · 214 Reviews</h2>
+  <div class="rule"></div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="r-stars">★★★★★</div>
+      <p class="r-text">"Best barber in California. I drive for 1 hour to Anaheim just to get a haircut. Saad is the best barber I've seen in my lifetime."</p>
+      <div class="r-name">Michael A.</div>
+      <div class="r-sub">1 year ago · Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="r-stars">★★★★★</div>
+      <p class="r-text">"We drove 36 minutes to Anaheim after trying 3 other shops. My husband was so much satisfied with his haircut. Thank you Saad — we will definitely come again!"</p>
+      <div class="r-name">Paola A.</div>
+      <div class="r-sub">1 year ago · Local Guide</div>
+    </div>
+    <div class="review-card">
+      <div class="r-stars">★★★★★</div>
+      <p class="r-text">"Came here to get a fade and a beard trim. Khalid was my barber and did amazing. Went in looking like a bum and came out looking like a new man. S/O Khalid!"</p>
+      <div class="r-name">Austin W.</div>
+      <div class="r-sub">9 months ago · Google Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION CTA -->
+<section class="location-cta" id="visit">
+  <div>
+    <h2 class="lc-heading">Come In.<br>Walk-Ins Welcome.</h2>
+    <div class="lc-details">
+      <div>
+        <div class="lc-item-label">Location</div>
+        <div class="lc-item-val">512 S Brookhurst St #1<br>Anaheim, CA 92804<br><span style="opacity:0.6; font-size:0.88rem;">Little Arabia Shopping Center</span></div>
+      </div>
+      <div>
+        <div class="lc-item-label">Hours</div>
+        <div class="lc-item-val">7 Days a Week<br>11 AM – 9 PM</div>
+      </div>
+      <div>
+        <div class="lc-item-label">Phone</div>
+        <div class="lc-item-val"><a href="tel:6573471000">(657) 347-1000</a></div>
+      </div>
+    </div>
+  </div>
+  <a href="tel:6573471000" class="lc-btn">Call to Confirm</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">MAESTRO<span>.</span></div>
+  <div class="foot-links">
+    <a href="#about">About</a>
+    <a href="#barbers">Barbers</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="tel:6573471000">Call Us</a>
+  </div>
+  <div class="foot-copy">© 2025 Maestro Barbershop · Anaheim, CA</div>
+</footer>
+
+</body>
+</html>
